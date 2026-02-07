@@ -1,60 +1,90 @@
-#ifndefine SORTING_H
+#ifndef SORTING_H
 #define SORTING_H
 
+#include <iostream>
 #include <iomanip>
+
+using namespace std;
 /* function prototype*/
 
 
 void display(int a[],int n){
-
-    int i;
-
-    for(i=0;i<n;i++)
-        std::cout<<setw(3)<<a[i];
-
-	std::cout<<std::endl;
+    for(int i = 0; i < n; ++i){
+        cout << setw(5) << a[i];
+    }
+    cout << endl;
   
 }
 
-void selectionSort(int data[], int length) 
-{ 
-	int i, j, m, mi; 
-	
-     display(data,length);
-     
-	
+void selectionSort(int a[], int n) 
+{
+    int i, mi;
+    for(int j = 0; j < n-1; j++){
+        mi = j;
+        for(i = j+1; i < n; i++){
+            if(a[mi] < a[i]){
+                mi = i;
+            }
+        }
+        swap(a[j], a[mi]);
+        display(a, n);
+        cout << endl;
+    }
 } 
 
 
-
+/*
 void insertion(int a[],int n){
+int i,j,new_number;
 
+for(j=1; j<n; j++){
+  cout<<"==Round"<<j<<"inserting"<< a[j]<<endl;
+  new_number =a[j];
+  for(i=n-1; i>=0; i--){
+    if(new_number <a[i]) a[i+1] = a[i];
+    else break;
 
+  }
+  display(a,n);
+  a[i+1] = new_number;
+
+}
+
+}*/
+
+void insertion(int arr[], int n)
+{
+    for (int i = 1; i < n; ++i) {
+        int key = arr[i];
+        int j = i - 1;
+
+        while (j >= 0 && arr[j] < key) {
+            arr[j + 1] = arr[j];
+            j = j - 1;
+            display(arr, n);
+        }
+        arr[j + 1] = key;
+        display(arr, n);
+        cout << endl;
+    }
 }
 
 void swap(int &a,int &b){
- int temp;
-  temp=a;
-  a=b;
-  b=temp;
-  
+    int temp;
+    temp=a;
+    a=b;
+    b=temp;
 }
 
 void bubbleSort(int a[],int n){
-
-int i,j;
-int sorted;
-// how may pair to compare?
-for(j=1;j<n;j++){
-
-
-	
-  display(a,n);
- }
-  
+    for(int i = 0; i < n-1; ++i){
+        for(int j = 0; j < n-1-i; ++j){
+            if(a[j] < a[j+1]){
+                swap(a[j], a[j+1]);
+                display(a, n);
+            }
+        }
+        cout << endl;
+    }
 }
 #endif
-
-
-
-
